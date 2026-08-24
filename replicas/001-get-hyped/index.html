@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Hyped</title>
+<meta name="description" content="Get Hyped. Get Noticed. Get Results.">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ─────────────────────────────  fonts  ───────────────────────────── */
+@font-face{
+  font-family:'Inter';
+  src:url(fonts/inter-latin.woff2) format('woff2');
+  font-weight:100 900; font-style:normal; font-display:block;
+}
+@font-face{
+  font-family:'Archivo';
+  src:url(fonts/archivo-var-latin.woff2) format('woff2');
+  font-weight:100 900; font-stretch:62% 125%; font-style:normal; font-display:block;
+}
+
+/* ─────────────────────────────  tokens  ──────────────────────────── */
+:root{
+  --cream:#f6efe4;
+  --ink:#0d0d0d;
+  --blue:#0f80f2;
+  --green:#33ce8e;
+  --lilac-a:#f2c9f0;
+  --lilac-b:#e3c6f5;
+  --radius-card:2.6rem;
+}
+
+/* 1rem = 10px at a 1920px viewport — the whole page scales with the window,
+   so proportions stay locked to the reference at any width. */
+html{ font-size:0.5208333vw; background:var(--cream); -webkit-text-size-adjust:100%; }
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-synthesis-weight:none;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* ─────────────────────────────  header  ──────────────────────────── */
+.hdr{
+  position:relative;
+  z-index:5;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  padding:0 3.4rem;
+}
+
+/* logo ── heavy condensed caps, "HYPED" knocked out of a black tile */
+.logo{
+  display:inline-flex;
+  align-items:stretch;
+  text-decoration:none;
+  color:var(--ink);
+  font-family:'Archivo',Impact,sans-serif;
+  font-weight:900;
+  font-size:3.34rem;
+  font-stretch:87%;
+  line-height:1;
+  letter-spacing:-0.005em;
+  white-space:nowrap;
+  margin-top:3.17rem;
+  -webkit-user-select:none; user-select:none;
+}
+.logo__a,
+.logo__b{ display:block; padding:0.62rem 0.1rem 0.5rem; }
+.logo__b{
+  background:var(--ink);
+  color:#fff;
+  border-radius:0.7rem;
+  padding-left:0.55rem;
+  padding-right:0.55rem;
+  margin-left:0.15rem;
+}
+
+/* nav pill ── optically centred on the page, not on the flex row */
+.nav{
+  position:absolute;
+  left:50%;
+  top:2.11rem;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:3rem;
+  height:5rem;
+  padding:0 2.85rem;
+  background:#fff;
+  border-radius:5rem;
+}
+.nav a{
+  color:var(--ink);
+  text-decoration:none;
+  font-size:1.9rem;
+  font-weight:600;
+  letter-spacing:-0.012em;
+  line-height:1;
+  white-space:nowrap;
+}
+
+/* cta ── lilac pill with a round flame badge */
+.cta{
+  display:inline-flex;
+  align-items:center;
+  gap:1.2rem;
+  height:4.6rem;
+  margin-top:2.4rem;
+  padding:0 0.68rem 0 2.9rem;
+  border-radius:5rem;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:1.9rem;
+  font-weight:600;
+  letter-spacing:-0.012em;
+  white-space:nowrap;
+  background:linear-gradient(100deg,var(--lilac-a) 0%,var(--lilac-b) 100%);
+}
+.cta__badge{
+  display:grid;
+  place-items:center;
+  width:3.3rem; height:3.3rem;
+  border-radius:50%;
+  background:#fff7ef;
+}
+.cta__badge svg{ width:2.05rem; height:2.05rem; display:block; }
+
+/* ─────────────────────────────  hero  ────────────────────────────── */
+.hero{ padding:0 3.4rem; }
+
+.hero__title{
+  margin:10.5rem 0 0;
+  font-size:11.5rem;
+  font-weight:700;
+  line-height:1.025;
+  letter-spacing:-0.005em;
+}
+
+.hero__sub{
+  margin:3.69rem 0 0;
+  font-size:3.05rem;
+  font-weight:700;
+  line-height:1.26;
+  letter-spacing:-0.012em;
+}
+
+/* ─────────────────────────────  cards  ───────────────────────────── */
+.cards{
+  display:flex;
+  align-items:flex-start;
+  gap:2.5rem;
+  width:168.6rem;
+  margin:5.07rem auto 0;
+  transform:translateX(-0.75rem);
+  padding-bottom:12rem;
+}
+
+.card{
+  position:relative;
+  flex:1 1 0;
+  aspect-ratio:100/128;
+  border-radius:var(--radius-card);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:3.4rem 3.3rem;
+}
+
+.card--blue { background:var(--blue);  transform:rotate(-2deg)   translateY(3.3rem); }
+.card--shot1{ background:#e8ded2;      transform:rotate(0.9deg)  translateY(1.12rem); z-index:2; }
+.card--green{ background:var(--green); transform:rotate(2.5deg)  translateY(2.07rem); }
+.card--shot2{ background:#e8ded2;      transform:rotate(2deg); }
+
+.card img{
+  position:absolute;
+  inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.card__stat{
+  font-size:7.5rem;
+  font-weight:700;
+  line-height:0.9;
+  letter-spacing:-0.012em;
+}
+.card__label{
+  font-size:2.4rem;
+  font-weight:600;
+  line-height:1.15;
+  letter-spacing:-0.02em;
+}
+
+/* burned-in caption, the way a short-form editor stamps one */
+.card__caption{
+  position:absolute;
+  left:0; right:0;
+  bottom:13.5%;
+  text-align:center;
+  font-family:'Archivo',Impact,sans-serif;
+  font-weight:900;
+  font-stretch:72%;
+  font-size:4.1rem;
+  line-height:1;
+  letter-spacing:-0.005em;
+  color:#f7130f;
+  -webkit-text-stroke:0.62rem #000;
+  paint-order:stroke fill;
+}
+
+/* ─── narrow screens: the reference is desktop-only, so below 900px the
+       same pieces are re-flowed rather than scaled down into illegibility ─── */
+@media (max-width:900px){
+  html{ font-size:1.15vw; }
+  .nav{ display:none; }
+  .logo{ margin-top:2rem; }
+  .cta{ margin-top:2rem; }
+  .hero__title{ margin-top:8rem; font-size:7.6rem; letter-spacing:-0.02em; }
+  .hero__sub{ margin-top:3.2rem; font-size:2.9rem; }
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:3.4rem 3rem;
+    width:auto;
+    margin:6rem 0 0;
+    transform:none;
+    padding-bottom:8rem;
+  }
+  .card{ padding:2.8rem 2.6rem; }
+  .card--blue { transform:rotate(-1.6deg); }
+  .card--shot1{ transform:rotate(1deg); }
+  .card--green{ transform:rotate(1.8deg); }
+  .card--shot2{ transform:rotate(-1.2deg); }
+  .card__stat{ font-size:5.6rem; }
+  .card__label{ font-size:2.1rem; }
+  .card__caption{ font-size:3.2rem; -webkit-text-stroke-width:0.45rem; }
+}
+
+@media (max-width:560px){
+  html{ font-size:1.9vw; }
+  .hero__title{ margin-top:6rem; font-size:4.3rem; }
+  .hero__sub{ font-size:2.1rem; }
+  .cards{ gap:2.6rem 2.2rem; }
+  .card{ padding:2rem 1.9rem; }
+  .card__stat{ font-size:4rem; }
+  .card__label{ font-size:1.6rem; }
+  .card__caption{ font-size:2.3rem; -webkit-text-stroke-width:0.34rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <a class="logo" href="#" aria-label="Get Hyped — home">
+    <span class="logo__a">GET</span><span class="logo__b">HYPED</span>
+  </a>
+
+  <nav class="nav" aria-label="Hoofdmenu">
+    <a href="#expertises">Expertises</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="cta" href="#contact">
+    Get Results
+    <span class="cta__badge" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M20.6 2.4c.9 4.6-1 7.6-3.4 10.2-2.6 2.8-5.9 5.3-7.9 9.1-2.6 5-.2 9.6 3.6 10.3-1.4-2.4-1-4.9.9-6.9 3-3.2 3.6-5.1 3.6-5.1s1.4 1.9 1.1 5c-.2 2.2 1 4.2 2.7 4.7 2.6-3.5 1.9-6.5 1.9-6.5s2 1.7 2.2 5.2c.1 1.6-.4 3-1.2 4 4-1.6 6.4-5.6 6-10.2-.6-6.5-6.2-8.9-6.2-8.9s.6 2.6-.6 4.6c.2-4.8-1.3-11-2.7-15.5Z" fill="#f4691e"/>
+        <path d="M17.9 15.4s-.6 1.9-3.6 5.1c-1.9 2-2.3 4.5-.9 6.9 1.7.3 3.3.1 4.7-.5 1.5-.6 2.7-1.7 3.4-3.1.4-.8.6-1.6.6-2.4-1.7-.5-2.9-2.5-2.7-4.7.3-3.1-1.5-1.3-1.5-1.3Z" fill="#fbbe2a"/>
+      </svg>
+    </span>
+  </a>
+</header>
+
+<main class="hero">
+  <h1 class="hero__title">Get Hyped. Get<br>Noticed. Get Results.</h1>
+
+  <p class="hero__sub">Klaar met gokken op content<br>die niets oplevert?</p>
+
+  <div class="cards">
+    <article class="card card--blue">
+      <span class="card__stat">10M+</span>
+      <span class="card__label">organische views</span>
+    </article>
+
+    <article class="card card--shot1">
+      <img src="img/creator.jpg" alt="Creator filmt een short-form video thuis">
+    </article>
+
+    <article class="card card--green">
+      <span class="card__stat">30+</span>
+      <span class="card__label">Merken geholpen</span>
+    </article>
+
+    <article class="card card--shot2">
+      <img src="img/car.jpg" alt="Automotive content shoot langs de weg">
+      <span class="card__caption">HIGH PERFORMANCE</span>
+    </article>
+  </div>
+</main>
+
+</body>
+</html>
